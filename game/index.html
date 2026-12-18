@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide &amp; Ember — a duelling card game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sparks" width="1280" height="800"></canvas>
+
+  <!-- ======= TITLE / COVER ======= -->
+  <section id="title-screen" class="screen">
+    <div class="title-glow"></div>
+    <p class="title-kicker">A DUELLING CARD GAME OF FLOOD AND FIRE</p>
+    <h1 class="game-title"><span class="t-tide">TIDE</span><span class="t-amp">&amp;</span><span class="t-ember">EMBER</span></h1>
+    <p class="title-hook">Every card you play <b class="hl-tide">floods</b> or <b class="hl-ember">burns</b> the table.<br>
+    Chain the same element three turns running and your damage <b class="hl-gold">TRIPLES</b>.</p>
+    <div id="title-fan" aria-hidden="true"></div>
+    <div class="title-rules">
+      <span class="rule-chip ember-chip">▲ EMBER burns BLOOM</span>
+      <span class="rule-chip bloom-chip">❧ BLOOM drinks TIDE</span>
+      <span class="rule-chip tide-chip">◆ TIDE douses EMBER</span>
+      <span class="rule-chip stone-chip">⬢ STONE shields you</span>
+    </div>
+    <button id="start-btn" class="big-btn">⚔&nbsp; DUEL CAPTAIN VEX</button>
+    <p class="title-foot">Captain Vex shows her element before you play — counter it, chain it, sink her lanterns.<br>
+    Click a card or press <b>1–5</b> · <b>M</b> sound · first to 0 life loses</p>
+  </section>
+
+  <!-- ======= BATTLE TABLE ======= -->
+  <section id="battle-screen" class="screen hidden">
+    <header id="top-bar">
+      <div class="fighter" id="foe-panel">
+        <div class="portrait foe-portrait" aria-hidden="true"><span class="portrait-face">V</span><span class="portrait-hat"></span></div>
+        <div class="fighter-info">
+          <div class="fighter-name">CAPTAIN VEX <span class="fighter-tag">the Lantern Pirate</span></div>
+          <div class="life-track"><div id="foe-life-fill" class="life-fill foe-fill"></div><span id="foe-life-text" class="life-text">30 / 30</span></div>
+          <div class="fighter-sub"><span id="foe-shield" class="shield-badge hidden">⬢ shield 0</span><span id="foe-lanterns" class="lanterns"></span></div>
+        </div>
+      </div>
+      <div id="round-box">
+        <div id="round-label">ROUND 1</div>
+        <div id="chain-badge" class="hidden">CHAIN ×2</div>
+      </div>
+      <div class="fighter right" id="you-panel">
+        <div class="fighter-info">
+          <div class="fighter-name">YOU <span class="fighter-tag">Keeper of the Table</span></div>
+          <div class="life-track"><div id="you-life-fill" class="life-fill you-fill"></div><span id="you-life-text" class="life-text">30 / 30</span></div>
+          <div class="fighter-sub"><span id="you-shield" class="shield-badge hidden">⬢ shield 0</span><span id="you-lanterns" class="lanterns"></span></div>
+        </div>
+        <div class="portrait you-portrait" aria-hidden="true"><span class="portrait-face">✦</span></div>
+      </div>
+    </header>
+
+    <div id="foe-hand" class="hand foe-hand" aria-label="Captain Vex's hand"></div>
+    <div id="speech" class="speech hidden"></div>
+
+    <div id="arena">
+      <div id="foe-slot" class="play-slot foe-slot"><span class="slot-label">VEX PLAYS</span></div>
+      <div id="clash-core">
+        <div id="versus">VS</div>
+        <div id="tide-gauge" title="The table tilts toward whoever is winning tricks">
+          <span class="gauge-end gauge-ember">BURN</span>
+          <div class="gauge-track"><div id="gauge-fill"></div><div id="gauge-marker">◆</div></div>
+          <span class="gauge-end gauge-tide">FLOOD</span>
+        </div>
+        <div id="tide-label">THE TABLE IS LEVEL</div>
+        <div id="banner" class="hidden"></div>
+      </div>
+      <div id="you-slot" class="play-slot you-slot"><span class="slot-label">YOU PLAY</span></div>
+    </div>
+
+    <div id="intent-bar">
+      <span id="intent-text">Vex is gathering…</span>
+      <span id="hint-text">Counter her element, or chain your own for ×2, ×3 damage.</span>
+    </div>
+
+    <div id="your-hand" class="hand your-hand" aria-label="Your hand"></div>
+    <footer id="table-foot">
+      <span class="foot-rule"><b class="c-ember">▲ Ember</b> burns <b class="c-bloom">❧ Bloom</b> · <b class="c-bloom">Bloom</b> drinks <b class="c-tide">◆ Tide</b> · <b class="c-tide">Tide</b> douses <b class="c-ember">Ember</b> · <b class="c-stone">⬢ Stone</b> shields</span>
+      <span class="foot-keys">click / 1–5 play · ←→ + Enter · M sound</span>
+    </footer>
+  </section>
+
+  <!-- ======= END SCREENS ======= -->
+  <section id="end-screen" class="screen hidden">
+    <div id="end-glow"></div>
+    <p id="end-kicker">THE LAST LANTERN FALLS</p>
+    <h2 id="end-title">VICTORY</h2>
+    <p id="end-line"></p>
+    <div id="end-fan" aria-hidden="true"></div>
+    <div id="end-stats"></div>
+    <button id="again-btn" class="big-btn">↻&nbsp; DUEL AGAIN</button>
+    <p class="title-foot">press <b>R</b> for a rematch</p>
+  </section>
+
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script src="src/cards.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
