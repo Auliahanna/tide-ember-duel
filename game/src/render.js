@@ -24,6 +24,12 @@ function cardElement(card, opts = {}) {
     tag.textContent = opts.tag;
     el.appendChild(tag);
   }
+  if (opts.forecast) {
+    const strip = document.createElement('span');
+    strip.className = 'forecast-strip';
+    strip.textContent = opts.forecast;
+    el.appendChild(strip);
+  }
   if (opts.keyHint) {
     const hint = document.createElement('span');
     hint.className = 'key-hint';

@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/Auliahanna/tide-ember-duel/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 [![reward](https://make.fun/badge/best-card-game-20261218-0000/Auliahanna/tide-ember-duel/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 
-Tide & Ember is a duelling card game against Captain Vex: she shows her element before you play, so counter it for +4 power or chain the same element three turns running to triple your damage, while every trick tilts the table toward a flood or burn surge. Ember burns Bloom, Bloom drinks Tide, Tide douses Ember, Stone shields; gold specials mirror, steal, heal and shatter. Spend lanterns wisely, bank them for the big cards, and sink her 30 life before she sinks yours.
+Tide & Ember is a duelling card game against Captain Vex: she shows her element before you play, and every card in your hand prints its effective power against that element, so counter it for +4 power or chain the same element three turns running — the second strike doubles your damage, the third truly triples it — while every trick tilts the table toward a flood or burn surge. Ember burns Bloom, Bloom drinks Tide, Tide douses Ember, Stone shields; gold specials mirror, steal, heal and shatter. Spend lanterns wisely, bank them for the big cards, and sink her 30 life before she sinks yours.
 
 ## Run it
 

@@ -137,7 +137,7 @@ function renderTable() {
     } else if (card.element === counterElement) {
       tag = 'COUNTER +4';
     }
-    const el = cardElement(card, { tag, tagKind, keyHint: i + 1 });
+    const el = cardElement(card, { tag, tagKind, keyHint: i + 1, forecast: forecastFor(card) });
     if (card.cost > state.you.lanterns) el.classList.add('unaffordable');
     if (tagKind === 'chain') el.classList.add('chain-pick');
     else if (tag) el.classList.add('counter-pick');
@@ -146,6 +146,26 @@ function renderTable() {
     el.addEventListener('mouseenter', () => { state.focusIndex = i; markFocus(); });
     hand.appendChild(el);
   });
+}
+
+// Trick damage: a modest base from the power gap, then the chain truly
+// multiplies it — second same element in a row doubles, third triples.
+function trickDamage(winnerPower, loserPower, chain, card) {
+  const base = 2 + Math.floor(Math.max(0, winnerPower - loserPower) / 2);
+  let damage = base * chain;
+  if (card.special === 'shatter') damage += 3;
+  return damage;
+}
+
+// What a hand card would bring right now: its effective power against the
+// element Vex has shown, and the chain multiplier it would strike with.
+function forecastFor(card) {
+  if (!state.vexCard) return null;
+  let power = effectivePower(card, state.vexCard);
+  if (card.element === 'stone') power = Math.ceil(power / 2);
+  const chain = card.element === state.you.lastElement
+    ? Math.min(3, state.you.chain + 1) : 1;
+  return chain > 1 ? `⚔ ${power} · ×${chain} DAMAGE` : `⚔ ${power} vs ${ELEMENTS[state.vexCard.element].label}`;
 }
 
 function markFocus() {
@@ -239,8 +259,7 @@ function resolveTrick(card, foeCard, youEl, foeEl) {
     showBanner('CLASH! BOTH TAKE 2');
     floater('-2', 330, 300); floater('-2', 880, 300);
   } else if (youPower > foePower) {
-    let damage = Math.max(2, youPower - foePower + 2) + 2 * (youChain - 1);
-    if (card.special === 'shatter') damage += 3;
+    let damage = trickDamage(youPower, foePower, youChain, card);
     if (state.momentum >= 8) { damage += 3; showBanner('🌊 FLOOD SURGE!'); }
     else if (youChain >= 3) showBanner(`CHAIN ×3 — ${damage} DAMAGE!`);
     else if (youChain === 2) showBanner(`CHAIN ×2 — ${damage} DAMAGE!`);
@@ -254,8 +273,7 @@ function resolveTrick(card, foeCard, youEl, foeEl) {
     floater(`-${dealt}`, 300, 250, 'hurt');
     burst(430, 400, '#ffd75e', 46, 6.4);
   } else {
-    let damage = Math.max(2, foePower - youPower + 2) + 2 * (foeChain - 1);
-    if (foeCard.special === 'shatter') damage += 3;
+    let damage = trickDamage(foePower, youPower, foeChain, foeCard);
     if (state.momentum <= -8) { damage += 3; showBanner('🔥 BURN SURGE!'); }
     else if (foeChain >= 2) showBanner(`VEX CHAINS ×${foeChain} — ${damage} DAMAGE!`);
     else showBanner(`${ELEMENTS[foeCard.element].label} ${ELEMENTS[foeCard.element].verb.toUpperCase()} ${ELEMENTS[card.element].label}!`);
@@ -332,10 +350,10 @@ function shotBattle() {
   $('#foe-slot').replaceChildren(foeEl);
   $('#intent-text').textContent = 'Solar Wyrm vs Elder Treant!';
   $('#intent-text').style.color = '#ffd75e';
-  showBanner('CHAIN ×3 — 12 DAMAGE!', 60000);
+  showBanner('CHAIN ×3 — 15 DAMAGE!', 60000);
   const hit = document.createElement('div');
   hit.className = 'floater hurt';
-  hit.textContent = '-9'; // 12 damage, her shield of 3 absorbed the rest
+  hit.textContent = '-12'; // 15 damage tripled by the chain, her shield of 3 absorbed the rest
   hit.style.left = '452px'; hit.style.top = '252px';
   hit.style.animation = 'none';
   $('#floaters').appendChild(hit);
